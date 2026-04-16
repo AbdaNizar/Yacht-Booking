@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ editMode ? 'Edit Yacht' : 'Add a Yacht' }}{% endblock %}
+
+{% block body %}
+    <div class="container min-vh-100 d-flex justify-content-center align-items-center">
+        <div class="col-md-6">
+            <h1 class="h3 mb-3 font-weight-normal text-center">
+                {{ editMode ? 'Edit Yacht Details' : 'Add a New Yacht' }}
+            </h1>
+
+            {{ form_start(yachtForm) }}
+            {{ form_row(yachtForm.name) }}
+            {{ form_row(yachtForm.description) }}
+            {{ form_row(yachtForm.price_per_day) }}
+            {{ form_row(yachtForm.location) }}
+            {{ form_row(yachtForm.image) }}
+
+            <button class="btn btn-lg btn-primary w-100" type="submit">
+                {{ editMode ? 'Save Changes' : 'Add Yacht' }}
+            </button>
+            {{ form_end(yachtForm) }}
+        </div>
+    </div>
+{% endblock %}

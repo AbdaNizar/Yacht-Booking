@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Available Yachts{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1 class="my-4">Available Yachts</h1>
+
+        <div class="mb-4">
+            <a href="{{ path('app_yacht_booked_client') }}" class="btn btn-secondary">View My Bookings</a>
+        </div>
+
+        {% if yachts is not empty %}
+            <div class="d-flex flex-wrap justify-content-center">
+                {% for yacht in yachts %}
+                    <div class="card m-3" style="width: 18rem; flex: 0 0 18rem;">
+                        <img src="{{ asset('uploads/yachts/' ~ yacht.image) }}" class="card-img-top" alt="{{ yacht.name }}">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ yacht.name }}</h5>
+                            <p class="card-text">{{ yacht.description }}</p>
+                            <div class="mt-auto">
+                                <a href="{{ path('app_yacht_booking', {'id': yacht.id}) }}" class="btn btn-primary w-100">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No yachts available.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}

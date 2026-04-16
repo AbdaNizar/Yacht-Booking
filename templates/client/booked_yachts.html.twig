@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Booked Yachts{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1 class="my-4">My Booked Yachts</h1>
+
+        <div class="mb-4">
+            <a href="{{ path('app_yacht_list_client') }}" class="btn btn-secondary">Back to Available Yachts</a>
+        </div>
+
+        {% if bookings is not empty %}
+            <div class="d-flex flex-wrap justify-content-center">
+                {% for booking in bookings %}
+                    <div class="card m-3" style="width: 18rem; flex: 0 0 18rem;">
+                        <img src="{{ asset('uploads/yachts/' ~ booking.yacht.image) }}" class="card-img-top" alt="{{ booking.yacht.name }}">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ booking.yacht.name }}</h5>
+                            <p class="card-text">
+                                Booking Dates: {{ booking.startDate|date('Y-m-d') }} - {{ booking.endDate|date('Y-m-d') }}<br>
+                                Total Price: {{ booking.totalPrice }} Dt
+                            </p>
+
+                            <div class="mt-auto">
+                                {% if booking.endDate|date < 'now'|date %}
+                                    {% set review = booking.reviews|first %}
+                                    {% if review %}
+                                        <a href="{{ path('app_edit_review', {'id': review.id}) }}" class="btn btn-warning w-100">Edit Review</a>
+                                    {% else %}
+                                        <a href="{{ path('app_add_review', {'bookingId': booking.id}) }}" class="btn btn-primary w-100">Leave a Review</a>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="btn btn-secondary w-100 disabled">Booked</span>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>You have no bookings.</p>
+        {% endif %}
+    </div>
+{% endblock %}

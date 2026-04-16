@@ -1,0 +1,122 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Management{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end mb-3">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+        <h1 class="text-center mb-4">User Management</h1>
+
+        <ul class="nav nav-pills" id="userTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active" id="owners-tab" data-bs-toggle="pill" href="#owners" role="tab"
+                   aria-controls="owners" aria-selected="true">Owners</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="clients-tab" data-bs-toggle="pill" href="#clients" role="tab"
+                   aria-controls="clients" aria-selected="false">Clients</a>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-4" id="userTabsContent">
+            <!-- Owners Tab Content -->
+            <div class="tab-pane fade show active" id="owners" role="tabpanel" aria-labelledby="owners-tab">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th></th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for owner in owners %}
+                        <tr>
+                            <td>
+                                <img src="{{ owner.image ? asset('uploads/users/' ~ owner.image) : asset('uploads/users/default.png') }}"
+                                     class="img-thumbnail" style="max-height: 50px; border-radius: 100%">
+                            </td>
+                            <td>{{ owner.firstName }} {{ owner.lastName }}</td>
+                            <td>{{ owner.email }}</td>
+                            <td>
+                                {% if owner.isBlocked %}
+                                    <span class="badge bg-danger">Blocked</span>
+                                {% else %}
+                                    <span class="badge bg-success">Active</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if owner.isBlocked %}
+                                    <a href="{{ path('admin_toggle_block', { id: owner.id }) }}"
+                                       class="btn btn-sm btn-success">
+                                        Unblock
+                                    </a>
+                                {% else %}
+                                    <a href="{{ path('admin_toggle_block', { id: owner.id }) }}"
+                                       class="btn btn-sm btn-danger">
+                                        Block
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-pane fade" id="clients" role="tabpanel" aria-labelledby="clients-tab">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th></th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for client in clients %}
+                        <tr>
+                            <td>
+                                <img src="{{ client.image ? asset('uploads/users/' ~ client.image) : asset('uploads/users/default.png') }}"
+                                     class="img-thumbnail" style="max-height: 50px; border-radius: 100%">
+                            </td>
+                            <td>{{ client.firstName }} {{ client.lastName }}</td>
+                            <td>{{ client.email }}</td>
+                            <td>
+                                {% if client.isBlocked %}
+                                    <span class="badge bg-danger">Blocked</span>
+                                {% else %}
+                                    <span class="badge bg-success">Active</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if client.isBlocked %}
+                                    <a href="{{ path('admin_toggle_block', { id: client.id }) }}"
+                                       class="btn btn-sm btn-success">
+                                        Unblock
+                                    </a>
+                                {% else %}
+                                    <a href="{{ path('admin_toggle_block', { id: client.id }) }}"
+                                       class="btn btn-sm btn-danger">
+                                        Block
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

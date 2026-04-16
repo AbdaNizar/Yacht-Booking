@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Review Management{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end mb-3">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <h1 class="my-4">Review Management</h1>
+
+        <ul class="nav nav-pills mb-4" id="review-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" id="pending-tab" data-bs-toggle="pill" href="#pending" role="tab">Pending
+                    Reviews</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="approved-tab" data-bs-toggle="pill" href="#approved" role="tab">Approved
+                    Reviews</a>
+            </li>
+        </ul>
+
+
+        <div class="tab-content">
+            <!-- Pending Reviews -->
+            <div class="tab-pane fade show active" id="pending" role="tabpanel">
+                {% if nonValidReviews is not empty %}
+                    <div class="row">
+                        {% for review in nonValidReviews %}
+                            <div class="col-3">
+                                <div class="card h-100">
+                                    <img src="{{ asset('uploads/yachts/' ~ review.booking.yacht.image) }}"
+                                         class="card-img-top" alt="{{ review.booking.yacht.name }}">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ review.booking.yacht.name }}</h5>
+                                        <p class="card-text">
+                                            <strong>User:</strong> {{ review.booking.user.lastName }} {{ review.booking.user.firstName }}
+                                            <br>
+                                            <strong>Rating:</strong> {{ review.rating }} / 5<br>
+                                            <strong>Comment:</strong> {{ review.comment }}
+                                        </p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="{{ path('admin_review_accept', {'id': review.id}) }}"
+                                           class="btn btn-success w-100">Accept Review</a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-center">No pending reviews.</p>
+                {% endif %}
+            </div>
+
+            <!-- Approved Reviews -->
+            <div class="tab-pane fade" id="approved" role="tabpanel">
+                {% if validReviews is not empty %}
+                    <div class="row">
+                        {% for review in validReviews %}
+                            <div class="col-3">
+                                <div class="card h-100">
+                                    <img src="{{ asset('uploads/yachts/' ~ review.booking.yacht.image) }}"
+                                         class="card-img-top" alt="{{ review.booking.yacht.name }}">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ review.booking.yacht.name }}</h5>
+                                        <p class="card-text">
+                                            <strong>User:</strong> {{ review.booking.user.lastName }} {{ review.booking.user.firstName }}
+                                            <br>
+                                            <strong>Rating:</strong> {{ review.rating }} / 5<br>
+                                            <strong>Comment:</strong> {{ review.comment }}
+                                        </p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="{{ path('admin_review_reject', {'id': review.id}) }}"
+                                           class="btn btn-danger w-100">Reject Review</a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-center">No approved reviews.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

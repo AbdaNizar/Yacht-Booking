@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reviews for {{ yacht.name }}{% endblock %}
+
+{% block body %}
+    <div class="container py-4">
+        {% set totalStars = 0 %}
+        {% for review in reviews %}
+            {% set totalStars = totalStars + review.rating %}
+        {% endfor %}
+        {% set averageRating = reviews|length > 0 ? (totalStars / reviews|length)|round(1) : 0 %}
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>
+                Reviews for "{{ yacht.name }}"
+                {% if reviews|length > 0 %}
+                    <span class="ms-3">
+                    {% for i in 1..5 %}
+                        {% if i <= averageRating %}
+                            <i class="fas fa-star text-warning"></i>
+                        {% elseif i - averageRating < 1 %}
+                            <i class="fas fa-star-half-alt text-warning"></i>
+                        {% else %}
+                            <i class="far fa-star text-secondary"></i>
+                        {% endif %}
+                    {% endfor %}
+                    <small>({{ averageRating }}/5)</small>
+                </span>
+                {% else %}
+                    <small class="text-muted">(No reviews yet)</small>
+                {% endif %}
+            </h1>
+
+            <a href="{{ path('app_yacht_list') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+
+                    {% if yacht.image %}
+                        <img src="{{ asset('uploads/yachts/' ~ yacht.image) }}"  class="card-img-top" >
+                    {% else %}
+                        <img src="{{ asset('uploads/yachts/default_yacht.png') }}" class="card-img-top" >
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ yacht.name }}</h5>
+                        <p class="card-text">{{ yacht.description }}</p>
+                        <p class="card-text">
+                            <small class="text-muted">Location: {{ yacht.location }}</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                {% if reviews|length > 0 %}
+                    {% for review in reviews %}
+                        <div class="card mb-3 shadow-sm">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-md-2 text-center py-3">
+                                    <img src="{{ review.user.image ? asset('uploads/users/' ~ review.user.image) : asset('uploads/users/default.png') }}"
+                                         class="rounded-circle img-fluid"
+                                         style="width: 80px; height: 80px; object-fit: cover;"
+                                         alt="User Image">
+                                    <p class="mt-2">{{ review.user.firstName }} {{ review.user.lastName }}</p>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="card-body">
+                                        <div class="mb-2">
+                                            {% for i in 1..5 %}
+                                                {% if i <= review.rating %}
+                                                    <i class="fas fa-star text-warning"></i>
+                                                {% else %}
+                                                    <i class="far fa-star text-secondary"></i>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+
+                                        <p class="card-text">{{ review.comment }}</p>
+
+                                        <div class="d-flex justify-content-between">
+                                            <span class="badge bg-{{ review.isValided ? 'success' : 'warning' }}">
+                                            {{ review.isValided ? 'Validated' : 'Pending Validation' }}
+                                        </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center">No reviews available for this yacht.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

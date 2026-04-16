@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}All Yachts{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end mb-3">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+        <h1 class="text-center mb-4">All Yachts</h1>
+
+        <div class="d-flex justify-content-end mb-3">
+            <a href="{{ path('admin_yacht_list_to_validation') }}" class="btn btn-primary">Go to Yacht Validation</a>
+        </div>
+
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th></th>
+                <th>Name</th>
+                <th>Owner</th>
+                <th>Description</th>
+                <th>Price Per Day</th>
+                <th>Location</th>
+                <th>Publication Status</th>
+                <th>Validation Status</th>
+
+            </tr>
+            </thead>
+            <tbody>
+            {% for yacht in yachts %}
+                <tr>
+
+                    <td>
+                        {% if yacht.image %}
+                            <img src="{{ asset('uploads/yachts/' ~ yacht.image) }}" alt="Yacht Image"
+                                 class="img-thumbnail" style="max-height: 100px; width: 200px;">
+                        {% else %}
+                            <img src="{{ asset('uploads/yachts/default_yacht.png') }}" alt="Yacht Image"
+                                 class="img-thumbnail" style="max-height: 100px; width: 200px;">
+                        {% endif %}
+                    </td>
+                    <td>{{ yacht.name }}</td>
+                    <td>{{ yacht.user.firstName }} {{ yacht.user.lastName }}</td>
+                    <td>{{ yacht.description }}</td>
+                    <td>{{ yacht.pricePerDay }} Dt</td>
+                    <td>{{ yacht.location }}</td>
+                    <td>
+                        {% if yacht.isPublic %}
+                            <span class="badge bg-primary">Public</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Private</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if yacht.isValidByAdmin %}
+                            <span class="badge bg-success">Validated</span>
+                            <a href="{{ path('admin_toggle_validation', { id: yacht.id }) }}" class="btn btn-sm btn-warning ms-2">
+                                Set to Pending
+                            </a>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending Validation</span>
+                            <a href="{{ path('admin_toggle_validation', { id: yacht.id }) }}" class="btn btn-sm btn-success ms-2">
+                                Validate
+                            </a>
+                        {% endif %}
+                    </td>
+
+
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

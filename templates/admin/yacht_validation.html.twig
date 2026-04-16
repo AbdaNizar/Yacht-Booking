@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Yacht Validation{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end mb-3">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+        <h1 class="text-center mb-4">Yachts Pending Validation</h1>
+
+        {% if yachts|length == 0 %}
+            <p class="text-center">No yachts awaiting validation.</p>
+        {% else %}
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Owner</th>
+                    <th>user name</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for yacht in yachts %}
+                    <tr>
+                        <td>    {% if yacht.image %}
+                                <img src="{{ asset('uploads/yachts/' ~ yacht.image) }}" alt="Yacht Image"
+                                     class="img-thumbnail" style="max-height: 100px; width: 200px;">
+                            {% else %}
+                                <img src="{{ asset('uploads/yachts/default_yacht.png') }}" alt="Yacht Image"
+                                     class="img-thumbnail" style="max-height: 100px; width: 200px;">
+                            {% endif %}</td>
+                        <td>{{ yacht.name }}</td>
+                        <td>{{ yacht.description }}</td>
+                        <td>{{ yacht.user.email }}</td>
+                        <td>{{ yacht.user.firstName }} {{ yacht.user.lastName }}</td>
+                        <td>
+                            <a href="{{ path('admin_yacht_validate', { id : yacht.id }) }}"
+                               class="btn btn-sm btn-success">
+                                Validate
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endblock %}

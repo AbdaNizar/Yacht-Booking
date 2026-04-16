@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Review the Yacht{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Rate the Yacht: {{ booking.yacht.name }}</h1>
+
+        {{ form_start(form) }}
+
+        <div class="mb-3">
+            <label class="form-label">Rating</label>
+            <div class="stars" id="rating">
+                <span class="star" data-value="1">&#9733;</span>
+                <span class="star" data-value="2">&#9733;</span>
+                <span class="star" data-value="3">&#9733;</span>
+                <span class="star" data-value="4">&#9733;</span>
+                <span class="star" data-value="5">&#9733;</span>
+            </div>
+            {{ form_widget(form.rating, { 'id': 'hidden-rating', 'type': 'hidden' }) }}
+        </div>
+
+        {{ form_widget(form.comment, { 'attr': {'placeholder': 'Write your review here...'} }) }}
+
+        <div>
+            {{ form_widget(form.submit, { 'attr': {'class': 'btn btn-primary'} }) }}
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+
+    <style>
+        .stars {
+            display: inline-flex;
+            font-size: 35px;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .star {
+            padding: 5px;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .star.selected {
+            color: gold;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const stars = document.querySelectorAll('.star');
+            const hiddenRating = document.getElementById('hidden-rating');
+
+            if (!hiddenRating) {
+                console.error("Hidden rating input not found.");
+                return;
+            }
+
+            function highlightStars(value) {
+                stars.forEach((star, index) => {
+                    star.classList.toggle('selected', index < value);
+                });
+            }
+
+            const initialRating = parseInt(hiddenRating.value, 10) || 0;
+            highlightStars(initialRating);
+
+            stars.forEach(star => {
+                star.addEventListener('click', function () {
+                    const value = parseInt(this.dataset.value, 10);
+                    hiddenRating.value = value;
+                    highlightStars(value);
+                });
+            });
+        });
+    </script>
+
+{% endblock %}

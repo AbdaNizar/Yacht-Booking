@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booked Yachts{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Booked Yachts</h1>
+
+        <div class=" justify-content-between align-items-center mb-4 col text-end">
+            <a href="{{ path('app_yacht_list') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+
+        <div class="alert alert-info">
+            <h4>Total Price: {{ totalPrice }} Dt</h4>
+        </div>
+
+        {% if currentBookings|length > 0 %}
+            <h3>Current Bookings (In Progress)</h3>
+            <div class="row">
+                {% for booking in currentBookings %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <img src="{{ asset('uploads/yachts/' ~ booking.yacht.image) }}" class="card-img-top" alt="Yacht Image" style="max-height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ booking.yacht.name }}</h5>
+                                <p class="card-text">Booked from <strong>{{ booking.startDate|date('Y-m-d') }} </strong> to <strong>{{ booking.endDate|date('Y-m-d') }}</strong></p>
+                                <p class="card-text"><strong>Price: </strong>{{ booking.getTotalPrice() }} Dt</p>
+                                <hr>
+                                <p><strong>Booked by:</strong></p>
+                                {% if booking.user.image %}
+                                    <img src="{{ asset('uploads/users/' ~ booking.user.image) }}" alt="User Image" class="img-thumbnail" style="max-height: 40px; width: 40px;">
+                                {% else %}
+                                    <img src="{{ asset('images/default_user.png') }}" alt="Default User Image" class="img-thumbnail" style="max-height: 40px; width: 40px;">
+                                {% endif %}
+                                <p>{{ booking.user.username }}</p>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <p>No current bookings.</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <h3>Past Bookings (Finished)</h3>
+        <div class="row">
+            {% for booking in pastBookings %}
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="{{ asset('uploads/yachts/' ~ booking.yacht.image) }}" class="card-img-top" alt="Yacht Image" style="max-height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ booking.yacht.name }}</h5>
+                            <p class="card-text">Booked from <strong>{{ booking.startDate|date('Y-m-d') }} </strong> to <strong>{{ booking.endDate|date('Y-m-d') }}</strong></p>
+                            <p class="card-text"><strong>Price: </strong>{{ booking.getTotalPrice() }} Dt</p>
+                            <hr>
+                            <p><strong>Booked by:</strong></p>
+                            {% if booking.user.image %}
+                                <img src="{{ asset('uploads/users/' ~ booking.user.image) }}" alt="User Image" class="img-thumbnail" style="max-height: 40px; width: 40px;">
+                            {% else %}
+                                <img src="{{ asset('images/default_user.png') }}" alt="Default User Image" class="img-thumbnail" style="max-height: 40px; width: 40px;">
+                            {% endif %}
+                            <strong>{{ booking.user.firstName }} {{ booking.user.lastName }}</strong>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p>No past bookings.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
